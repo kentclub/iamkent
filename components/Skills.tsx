@@ -1,11 +1,15 @@
+import ScrollReveal from "@/components/ScrollReveal";
+
 interface SkillGroup {
   label: string;
   skills: string[];
+  accent: string;
 }
 
 const groups: SkillGroup[] = [
   {
     label: "Product Management",
+    accent: "#6366f1",
     skills: [
       "RBAC Design",
       "Billing Flow Design",
@@ -15,7 +19,7 @@ const groups: SkillGroup[] = [
       "Pricing & Packaging",
       "Roadmapping",
       "PRDs",
-      "0→1 Building",
+      "0\u21921 Building",
       "Go-to-Market",
       "Customer Interviews",
       "Fractional PM",
@@ -23,6 +27,7 @@ const groups: SkillGroup[] = [
   },
   {
     label: "IoT & Hardware",
+    accent: "#10b981",
     skills: [
       "LPWAN",
       "Sigfox",
@@ -37,6 +42,7 @@ const groups: SkillGroup[] = [
   },
   {
     label: "Analytics & Data",
+    accent: "#f59e0b",
     skills: [
       "Amplitude",
       "Segment",
@@ -50,6 +56,7 @@ const groups: SkillGroup[] = [
   },
   {
     label: "SEO / Growth",
+    accent: "#f43f5e",
     skills: [
       "Ahrefs",
       "Google Ads",
@@ -63,6 +70,7 @@ const groups: SkillGroup[] = [
   },
   {
     label: "Web Dev",
+    accent: "#06b6d4",
     skills: [
       "Next.js",
       "React",
@@ -77,6 +85,7 @@ const groups: SkillGroup[] = [
   },
   {
     label: "AI & Automation",
+    accent: "#a855f7",
     skills: [
       "n8n",
       "LLM Integration",
@@ -89,6 +98,7 @@ const groups: SkillGroup[] = [
   },
   {
     label: "Leadership & Ops",
+    accent: "#64748b",
     skills: [
       "Crisis Leadership",
       "Tribe Management (10)",
@@ -101,6 +111,7 @@ const groups: SkillGroup[] = [
   },
   {
     label: "Business & Strategy",
+    accent: "#ec4899",
     skills: [
       "0-to-1 Building",
       "Pricing Experimentation",
@@ -116,26 +127,37 @@ const groups: SkillGroup[] = [
 export default function Skills() {
   return (
     <section>
-      <h2 className="font-heading font-bold text-xl text-foreground mb-6 tracking-tight">
+      <h2 className="section-heading font-heading font-bold text-sm uppercase tracking-widest text-foreground-muted mb-10">
         Skills &amp; Tools
       </h2>
-      <div className="space-y-4">
-        {groups.map((group) => (
-          <div key={group.label} className="flex flex-wrap gap-x-4 gap-y-2 items-start">
-            <span className="font-heading font-semibold text-xs text-muted uppercase tracking-widest w-28 flex-shrink-0 pt-1.5">
-              {group.label}
-            </span>
-            <div className="flex flex-wrap gap-2 flex-1">
-              {group.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="font-body text-xs text-foreground/80 bg-white border border-border px-2.5 py-1 rounded-md hover:border-accent/40 transition-colors duration-150"
-                >
-                  {skill}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {groups.map((group, i) => (
+          <ScrollReveal key={group.label} delay={i * 60}>
+            <div
+              className="glass-card rounded-2xl p-5 sm:p-6"
+            >
+              <div className="flex items-center gap-2.5 mb-4">
+                <div
+                  className="w-2 h-2 rounded-full flex-shrink-0"
+                  style={{ backgroundColor: group.accent }}
+                />
+                <span className="font-heading font-semibold text-xs uppercase tracking-widest text-foreground-muted">
+                  {group.label}
                 </span>
-              ))}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="skill-tag font-body text-xs text-foreground/70 border border-border px-2.5 py-1.5 rounded-lg cursor-default"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         ))}
       </div>
     </section>

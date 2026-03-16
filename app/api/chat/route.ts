@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     return new Response(
       JSON.stringify({
         error:
-          "Lots of questions! You can reach Kent directly at kentozcelik@gmail.com",
+          "Lots of questions! You can reach Kent directly on LinkedIn.",
       }),
       {
         status: 429,

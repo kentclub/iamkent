@@ -9,21 +9,17 @@ interface ChatMessageProps {
 }
 
 function renderInline(text: string): React.ReactNode[] {
-  // Handle **bold** inline
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
+      return <strong key={i} className="text-foreground font-semibold">{part.slice(2, -2)}</strong>;
     }
     return <Fragment key={i}>{part}</Fragment>;
   });
 }
 
 function renderMarkdown(content: string): React.ReactNode {
-  // Normalise line endings
   const text = content.replace(/\r\n/g, "\n");
-
-  // Split into blocks by double newline
   const blocks = text.split(/\n\n+/);
 
   return (
@@ -31,24 +27,22 @@ function renderMarkdown(content: string): React.ReactNode {
       {blocks.map((block, blockIdx) => {
         const lines = block.split("\n");
 
-        // Bullet list block: most lines start with - or *
-        const isBulletList = lines.every((l) => /^[\-\*•]\s/.test(l.trim()) || l.trim() === "");
-        if (isBulletList && lines.some((l) => /^[\-\*•]\s/.test(l.trim()))) {
+        const isBulletList = lines.every((l) => /^[\-\*\u2022]\s/.test(l.trim()) || l.trim() === "");
+        if (isBulletList && lines.some((l) => /^[\-\*\u2022]\s/.test(l.trim()))) {
           return (
             <ul key={blockIdx} className="space-y-1 pl-1">
               {lines
-                .filter((l) => /^[\-\*•]\s/.test(l.trim()))
+                .filter((l) => /^[\-\*\u2022]\s/.test(l.trim()))
                 .map((line, i) => (
                   <li key={i} className="flex gap-2">
-                    <span className="mt-1.5 flex-shrink-0 w-1 h-1 rounded-full bg-current opacity-50" />
-                    <span>{renderInline(line.replace(/^[\-\*•]\s+/, ""))}</span>
+                    <span className="mt-1.5 flex-shrink-0 w-1 h-1 rounded-full bg-accent opacity-60" />
+                    <span>{renderInline(line.replace(/^[\-\*\u2022]\s+/, ""))}</span>
                   </li>
                 ))}
             </ul>
           );
         }
 
-        // Numbered list block
         const isNumberedList = lines.every((l) => /^\d+\.\s/.test(l.trim()) || l.trim() === "");
         if (isNumberedList && lines.some((l) => /^\d+\.\s/.test(l.trim()))) {
           return (
@@ -57,7 +51,7 @@ function renderMarkdown(content: string): React.ReactNode {
                 .filter((l) => /^\d+\.\s/.test(l.trim()))
                 .map((line, i) => (
                   <li key={i} className="flex gap-2">
-                    <span className="flex-shrink-0 font-heading font-semibold text-xs opacity-50 mt-0.5">
+                    <span className="flex-shrink-0 font-heading font-semibold text-xs text-accent opacity-60 mt-0.5">
                       {i + 1}.
                     </span>
                     <span>{renderInline(line.replace(/^\d+\.\s+/, ""))}</span>
@@ -67,7 +61,6 @@ function renderMarkdown(content: string): React.ReactNode {
           );
         }
 
-        // Regular paragraph — render lines with <br> between them
         return (
           <p key={blockIdx}>
             {lines.map((line, lineIdx) => (
@@ -93,16 +86,28 @@ export default function ChatMessage({
   return (
     <div className={`message-enter flex ${isUser ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm font-body leading-relaxed ${
+        className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm font-body leading-relaxed ${
+          isStreaming && !isUser ? "streaming-cursor" : ""
+        }`}
+        style={
           isUser
-            ? "bg-accent text-white rounded-br-sm"
-            : "bg-white border border-border text-foreground rounded-bl-sm shadow-sm"
-        } ${isStreaming && !isUser ? "streaming-cursor" : ""}`}
+            ? {
+                background: "linear-gradient(135deg, #4F46E5, #6366F1)",
+                color: "white",
+                borderBottomRightRadius: "4px",
+              }
+            : {
+                background: "#F3F4F6",
+                border: "1px solid rgba(0,0,0,0.04)",
+                color: "#1c1917",
+                borderBottomLeftRadius: "4px",
+              }
+        }
       >
         {isUser ? (
-          content || (isStreaming ? "" : "…")
+          content || (isStreaming ? "" : "\u2026")
         ) : (
-          content ? renderMarkdown(content) : (isStreaming ? "" : "…")
+          content ? renderMarkdown(content) : (isStreaming ? "" : "\u2026")
         )}
       </div>
     </div>

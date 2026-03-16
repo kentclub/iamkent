@@ -8,7 +8,7 @@ export default function ChatButton() {
   const [hasPulsed, setHasPulsed] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setHasPulsed(true), 1500);
+    const timer = setTimeout(() => setHasPulsed(true), 4000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -26,19 +26,24 @@ export default function ChatButton() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-accent hover:bg-accent-hover text-white font-heading font-semibold text-sm px-4 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 group ${
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 font-heading font-semibold text-sm px-5 py-3.5 rounded-2xl transition-all duration-300 group ${
             hasPulsed ? "animate-none" : ""
           }`}
-          style={
-            hasPulsed
-              ? {}
-              : {
-                  animation: "pulseOnce 2s ease-out 1.5s 1",
+          style={{
+            background: "linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)",
+            boxShadow: "0 4px 24px rgba(79, 70, 229, 0.25), 0 2px 8px rgba(0,0,0,0.08)",
+            color: "white",
+            ...(hasPulsed
+              ? {
+                  animation: "breathe 3s ease-in-out infinite",
                 }
-          }
+              : {
+                  animation: "pulseRing 2.5s ease-out 1.5s 1",
+                }),
+          }}
           aria-label="Open chat"
         >
-          {/* Chat icon */}
+          {/* Sparkle icon */}
           <svg
             className="w-4 h-4 flex-shrink-0"
             viewBox="0 0 20 20"
@@ -53,6 +58,9 @@ export default function ChatButton() {
           </svg>
           <span className="hidden sm:inline">Ask me anything about Kent</span>
           <span className="sm:hidden">Ask Kent&apos;s AI</span>
+          <span className="inline-flex items-center justify-center text-[9px] font-bold bg-white/25 px-1.5 py-0.5 rounded-md">
+            AI
+          </span>
         </button>
       )}
 

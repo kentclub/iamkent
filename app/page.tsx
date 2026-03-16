@@ -5,35 +5,54 @@ import Projects from "@/components/Projects";
 import Education from "@/components/Education";
 import Footer from "@/components/Footer";
 import ChatButton from "@/components/chat/ChatButton";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
-      <div className="max-w-content mx-auto px-6 py-16 space-y-16">
-        <div className="section-animate">
+    <main className="relative min-h-screen bg-background">
+      {/* Ambient background orbs */}
+      <div className="orb w-[500px] h-[500px] bg-accent/8 top-[-10%] left-[-10%] animate-glow-pulse" />
+      <div className="orb w-[400px] h-[400px] bg-accent-warm/6 top-[30%] right-[-15%] animate-glow-pulse" style={{ animationDelay: "2s" }} />
+      <div className="orb w-[350px] h-[350px] bg-accent-emerald/6 bottom-[10%] left-[-5%] animate-glow-pulse" style={{ animationDelay: "4s" }} />
+
+      <div className="relative z-10 max-w-content mx-auto px-6 sm:px-8 pt-20 pb-12">
+        <div>
           <Hero />
         </div>
-        <hr className="border-border" />
-        <div className="section-animate">
-          <Experience />
+
+        <div className="mt-24">
+          <ScrollReveal>
+            <Experience />
+          </ScrollReveal>
         </div>
-        <hr className="border-border" />
-        <div className="section-animate">
-          <Skills />
+
+        <div className="mt-24">
+          <ScrollReveal>
+            <div className="-mx-6 sm:-mx-8 px-6 sm:px-8 py-4 bg-surface-raised rounded-3xl">
+              <Skills />
+            </div>
+          </ScrollReveal>
         </div>
-        <hr className="border-border" />
-        <div className="section-animate">
-          <Projects />
+
+        <div className="mt-24">
+          <ScrollReveal>
+            <Projects />
+          </ScrollReveal>
         </div>
-        <hr className="border-border" />
-        <div className="section-animate">
-          <Education />
+
+        <div className="mt-24">
+          <ScrollReveal>
+            <Education />
+          </ScrollReveal>
         </div>
-        <hr className="border-border" />
-        <div className="section-animate">
-          <Footer />
+
+        <div className="mt-24">
+          <ScrollReveal>
+            <Footer />
+          </ScrollReveal>
         </div>
       </div>
+
       <ChatButton />
     </main>
   );

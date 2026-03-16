@@ -1,9 +1,12 @@
+import ScrollReveal from "@/components/ScrollReveal";
+
 interface Job {
   company: string;
   role: string;
   duration?: string;
   bullets: string[];
   accentColor: string;
+  icon: string;
 }
 
 const jobs: Job[] = [
@@ -12,6 +15,7 @@ const jobs: Job[] = [
     role: "Product Manager",
     duration: "Feb 2022 – Jan 2024",
     accentColor: "#7c3aed",
+    icon: "L",
     bullets: [
       "Owned the product dashboard end to end in a B2B SaaS video engagement / webinar platform",
       "Managed a cross-functional tribe of 10: 5 engineers, 1 designer, 1 EM, 1 support engineer, 1 staff engineer",
@@ -25,7 +29,8 @@ const jobs: Job[] = [
     company: "Soprema",
     role: "IoT Product Manager / Business Unit Builder",
     duration: "6 years",
-    accentColor: "#059669",
+    accentColor: "#10b981",
+    icon: "S",
     bullets: [
       "Built the entire IoT business unit from scratch, solo, inside a $3B industrial roofing company — leak detection, smart watering, water management",
       "100,000 devices deployed, €1.5M revenue generated, 5 hardware suppliers managed simultaneously, 1 patent filed",
@@ -38,7 +43,8 @@ const jobs: Job[] = [
     company: "Frava",
     role: "Head of Product (Freelance)",
     duration: "Feb 2024 – Jan 2026",
-    accentColor: "#d97706",
+    accentColor: "#f59e0b",
+    icon: "F",
     bullets: [
       "Led product for a B2B SaaS modeling agency management tool — grew from 0 to 20 paying companies",
       "Redesigned pricing with a hybrid model: feature tiers + 'number of models' dimension + add-ons",
@@ -52,7 +58,8 @@ const jobs: Job[] = [
     company: "Delta D&T",
     role: "Head of Operations",
     duration: "Since Jan 2024",
-    accentColor: "#6b7280",
+    accentColor: "#64748b",
+    icon: "D",
     bullets: [
       "Family company in road & sea transportation and customs brokerage — ~15 employees, ~€200K annual revenue",
       "Stepped in after unexpected CEO passing — crisis leadership with no other family member able to take second-in-command",
@@ -65,41 +72,59 @@ const jobs: Job[] = [
 export default function Experience() {
   return (
     <section>
-      <h2 className="font-heading font-bold text-xl text-foreground mb-6 tracking-tight">
+      <h2 className="section-heading font-heading font-bold text-sm uppercase tracking-widest text-foreground-muted mb-10">
         Experience
       </h2>
-      <div className="space-y-5">
-        {jobs.map((job) => (
-          <div
-            key={job.company}
-            className="pl-4 border-l-2 py-1"
-            style={{ borderColor: job.accentColor }}
-          >
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2">
-              <h3 className="font-heading font-bold text-base text-foreground">
-                {job.company}
-              </h3>
-              <span className="font-heading text-muted text-sm">
-                — {job.role}
-                {job.duration && (
-                  <span className="text-xs ml-1 opacity-75">
-                    · {job.duration}
-                  </span>
-                )}
-              </span>
-            </div>
-            <ul className="space-y-1">
-              {job.bullets.map((bullet, i) => (
-                <li
-                  key={i}
-                  className="font-body text-sm text-foreground/80 flex gap-2"
+
+      <div className="space-y-6">
+        {jobs.map((job, i) => (
+          <ScrollReveal key={job.company} delay={i * 100}>
+            <div
+              className="glass-card rounded-2xl p-6 sm:p-8 group border-l-[3px]"
+              style={{ borderLeftColor: job.accentColor }}
+            >
+              <div className="flex items-start gap-4 sm:gap-5">
+                {/* Company icon */}
+                <div
+                  className="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center font-heading font-bold text-sm text-white/90"
+                  style={{ background: `${job.accentColor}22`, color: job.accentColor }}
                 >
-                  <span className="mt-1.5 flex-shrink-0 w-1 h-1 rounded-full bg-muted/60" />
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  {job.icon}
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h3 className="font-heading font-bold text-lg text-foreground">
+                      {job.company}
+                    </h3>
+                    <span className="font-heading text-foreground-muted text-sm">
+                      {job.role}
+                    </span>
+                  </div>
+                  {job.duration && (
+                    <p className="font-body text-xs text-foreground-muted/70 mt-1">
+                      {job.duration}
+                    </p>
+                  )}
+
+                  <ul className="mt-4 space-y-2.5">
+                    {job.bullets.map((bullet, j) => (
+                      <li
+                        key={j}
+                        className="font-body text-sm text-foreground/80 flex gap-3 leading-relaxed"
+                      >
+                        <span
+                          className="mt-2 flex-shrink-0 w-1 h-1 rounded-full"
+                          style={{ backgroundColor: job.accentColor, opacity: 0.6 }}
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
         ))}
       </div>
     </section>

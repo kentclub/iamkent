@@ -19,7 +19,7 @@ const SUGGESTED_QUESTIONS = [
 const MAX_EXCHANGES = 5;
 
 const WELCOME_MESSAGE =
-  "Hi! I'm Kent's AI assistant. I can answer anything about his career, skills, and projects. Ask me anything — like \"does he have pricing experience?\" or \"what IoT protocols does he know?\"";
+  "Hi! I'm Kent's AI assistant. I can answer anything about his career, skills, and projects. Ask me anything \u2014 like \"does he have pricing experience?\" or \"what IoT protocols does he know?\"";
 
 interface ChatWindowProps {
   onClose: () => void;
@@ -55,7 +55,6 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
     const newCount = exchangeCount + 1;
     setExchangeCount(newCount);
 
-    // Add empty assistant placeholder
     setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
     try {
@@ -150,12 +149,32 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
   const showSuggestions = messages.length === 0;
 
   return (
-    <div className="chat-enter fixed bottom-6 right-6 z-50 flex flex-col w-[calc(100vw-3rem)] sm:w-[400px] h-[calc(100vh-6rem)] sm:h-[520px] bg-background border border-border rounded-2xl shadow-2xl overflow-hidden">
+    <div
+      className="chat-enter fixed bottom-6 right-6 z-50 flex flex-col w-[calc(100vw-3rem)] sm:w-[420px] h-[calc(100vh-6rem)] sm:h-[560px] rounded-2xl overflow-hidden"
+      style={{
+        background: "rgba(255, 255, 255, 0.97)",
+        backdropFilter: "blur(24px)",
+        WebkitBackdropFilter: "blur(24px)",
+        border: "1px solid rgba(0,0,0,0.08)",
+        boxShadow: "0 24px 80px rgba(0,0,0,0.12), 0 8px 32px rgba(0,0,0,0.06)",
+      }}
+    >
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-white flex-shrink-0">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-full bg-foreground flex items-center justify-center flex-shrink-0">
-            <span className="text-background font-heading font-bold text-[10px]">
+      <div
+        className="flex items-center justify-between px-5 py-4 flex-shrink-0"
+        style={{
+          borderBottom: "1px solid rgba(0,0,0,0.06)",
+          background: "rgba(249, 250, 251, 0.95)",
+        }}
+      >
+        <div className="flex items-center gap-3">
+          <div
+            className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
+            style={{
+              background: "linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)",
+            }}
+          >
+            <span className="font-heading font-bold text-[11px] text-white">
               KO
             </span>
           </div>
@@ -163,14 +182,14 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
             <p className="font-heading font-semibold text-sm text-foreground leading-none">
               Kent&apos;s AI
             </p>
-            <p className="font-body text-xs text-muted mt-0.5">
+            <p className="font-body text-xs text-foreground-muted mt-1">
               Ask me anything
             </p>
           </div>
         </div>
         <button
           onClick={onClose}
-          className="w-7 h-7 flex items-center justify-center rounded-lg text-muted hover:text-foreground hover:bg-border/50 transition-colors"
+          className="w-8 h-8 flex items-center justify-center rounded-xl text-foreground-muted hover:text-foreground hover:bg-black/5 transition-all duration-150"
           aria-label="Close chat"
         >
           <svg
@@ -188,22 +207,24 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-3.5">
         {/* Welcome message */}
         <div className="message-enter flex justify-start">
-          <div className="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm text-sm font-body leading-relaxed bg-white border border-border text-foreground shadow-sm">
+          <div
+            className="max-w-[85%] px-4 py-3 rounded-2xl rounded-bl-sm text-sm font-body leading-relaxed text-foreground/90 bg-surface-raised border border-border"
+          >
             {WELCOME_MESSAGE}
           </div>
         </div>
 
         {/* Suggested questions */}
         {showSuggestions && (
-          <div className="message-enter flex flex-col gap-2 pt-1">
+          <div className="message-enter flex flex-col gap-2 pt-2">
             {SUGGESTED_QUESTIONS.map((q) => (
               <button
                 key={q}
                 onClick={() => sendMessage(q)}
-                className="text-left text-xs font-body text-accent border border-accent/30 bg-accent/5 hover:bg-accent/10 px-3 py-2 rounded-xl transition-colors duration-150 w-fit max-w-full"
+                className="text-left text-xs font-body text-accent border-accent/15 bg-accent/[0.03] hover:bg-accent/[0.06] hover:border-accent/25 border px-3.5 py-2.5 rounded-xl transition-all duration-200 w-fit max-w-full"
               >
                 {q}
               </button>
@@ -226,7 +247,9 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
         {/* Typing indicator */}
         {isLoading && messages[messages.length - 1]?.content === "" && (
           <div className="message-enter flex justify-start">
-            <div className="bg-white border border-border rounded-2xl rounded-bl-sm px-4 py-3 shadow-sm flex items-center gap-1.5">
+            <div
+              className="rounded-2xl rounded-bl-sm px-4 py-3.5 flex items-center gap-1.5 bg-surface-raised border border-border"
+            >
               <span className="typing-dot" />
               <span className="typing-dot" />
               <span className="typing-dot" />
@@ -236,8 +259,10 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
 
         {/* Limit reached */}
         {isLimitReached && (
-          <div className="message-enter bg-white border border-border rounded-xl p-4 space-y-3">
-            <p className="font-body text-sm text-foreground/80">
+          <div
+            className="message-enter rounded-2xl p-5 space-y-4 bg-surface-raised border border-border"
+          >
+            <p className="font-body text-sm text-foreground/70">
               I&apos;ve shared quite a bit! For a deeper conversation, reach out
               to Kent directly.
             </p>
@@ -246,15 +271,12 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
                 href="https://www.linkedin.com/in/kent-albert-ozcelik/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-heading font-semibold text-xs px-4 py-2 rounded-lg transition-colors"
+                className="inline-flex items-center justify-center gap-2 text-white font-heading font-semibold text-xs px-4 py-2.5 rounded-xl transition-all duration-200"
+                style={{
+                  background: "linear-gradient(135deg, #4F46E5, #6366F1)",
+                }}
               >
                 Connect on LinkedIn
-              </a>
-              <a
-                href="mailto:kentozcelik@gmail.com"
-                className="inline-flex items-center justify-center border border-border hover:border-accent hover:text-accent text-foreground font-heading font-semibold text-xs px-4 py-2 rounded-lg transition-colors"
-              >
-                kentozcelik@gmail.com
               </a>
             </div>
           </div>
@@ -264,8 +286,14 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
       </div>
 
       {/* Input */}
-      <div className="flex-shrink-0 border-t border-border bg-white px-3 py-3">
-        <div className="flex gap-2 items-end">
+      <div
+        className="flex-shrink-0 px-4 py-4"
+        style={{
+          borderTop: "1px solid rgba(0,0,0,0.06)",
+          background: "rgba(249, 250, 251, 0.9)",
+        }}
+      >
+        <div className="flex gap-2.5 items-end">
           <textarea
             ref={inputRef}
             value={input}
@@ -274,17 +302,20 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
             placeholder={
               isLimitReached
                 ? "Reach out to Kent directly"
-                : "Ask something…"
+                : "Ask something\u2026"
             }
             disabled={isLoading || isLimitReached}
             rows={1}
-            className="flex-1 resize-none font-body text-sm text-foreground placeholder-muted bg-background border border-border rounded-xl px-3 py-2.5 focus:outline-none focus:border-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 resize-none font-body text-sm bg-white border-border/60 text-foreground placeholder:text-foreground-muted/50 border rounded-xl px-4 py-3 focus:outline-none focus:border-accent/50 focus:bg-white transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
             style={{ maxHeight: "80px" }}
           />
           <button
             onClick={() => sendMessage(input)}
             disabled={!input.trim() || isLoading || isLimitReached}
-            className="flex-shrink-0 w-9 h-9 flex items-center justify-center bg-accent hover:bg-accent-hover text-white rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex-shrink-0 w-10 h-10 flex items-center justify-center text-white rounded-xl transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+            style={{
+              background: "linear-gradient(135deg, #4F46E5, #6366F1)",
+            }}
             aria-label="Send message"
           >
             <svg
