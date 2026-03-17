@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Syne, Source_Serif_4 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const syne = Syne({
@@ -20,7 +21,7 @@ const sourceSerif = Source_Serif_4({
 export const metadata: Metadata = {
   title: "Kent Albert Ozcelik — Product Manager | B2B SaaS & IoT",
   description:
-    "9 years building products from zero to one. B2B SaaS, IoT, and full-stack product thinking. Based in Istanbul, open to remote roles.",
+    "9 years building products from zero to one. B2B SaaS, IoT, and full-stack product thinking. Based in Strasbourg, open to remote roles.",
   metadataBase: new URL("https://iamkent.com"),
   openGraph: {
     title: "Kent Albert Ozcelik — Product Manager",
@@ -38,7 +39,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${syne.variable} ${sourceSerif.variable}`}>
-      <body>{children}</body>
+      <body className="relative overflow-x-hidden">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
