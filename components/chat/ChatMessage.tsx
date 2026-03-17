@@ -106,8 +106,16 @@ export default function ChatMessage({
       >
         {isUser ? (
           content || (isStreaming ? "" : "\u2026")
+        ) : content ? (
+          renderMarkdown(content)
+        ) : isStreaming ? (
+          <span className="flex items-center gap-1">
+            <span className="typing-dot" />
+            <span className="typing-dot" />
+            <span className="typing-dot" />
+          </span>
         ) : (
-          content ? renderMarkdown(content) : (isStreaming ? "" : "\u2026")
+          "\u2026"
         )}
       </div>
     </div>

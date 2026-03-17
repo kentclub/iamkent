@@ -9,11 +9,10 @@ interface Message {
 }
 
 const SUGGESTED_QUESTIONS = [
-  "What's his strongest PM experience?",
-  "Does he have IoT expertise?",
+  "Why should I hire Kent?",
+  "What stands out about this guy?",
   "What has he built on his own?",
-  "What languages does he speak?",
-  "Tell me about his Soprema work",
+  "Is he a good fit for my company?",
 ];
 
 const MAX_EXCHANGES = 5;
@@ -247,18 +246,6 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
           />
         ))}
 
-        {/* Typing indicator */}
-        {isLoading && messages[messages.length - 1]?.content === "" && (
-          <div className="message-enter flex justify-start">
-            <div
-              className="rounded-2xl rounded-bl-sm px-4 py-3.5 flex items-center gap-1.5 bg-surface-raised border border-border"
-            >
-              <span className="typing-dot" />
-              <span className="typing-dot" />
-              <span className="typing-dot" />
-            </div>
-          </div>
-        )}
 
         {/* Limit reached */}
         {isLimitReached && (
