@@ -35,7 +35,10 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    // Only auto-focus on non-touch devices to avoid keyboard zoom on mobile
+    if (window.matchMedia("(hover: hover)").matches) {
+      inputRef.current?.focus();
+    }
   }, []);
 
   useEffect(() => {
@@ -150,7 +153,7 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
 
   return (
     <div
-      className="chat-enter fixed bottom-6 right-6 z-50 flex flex-col w-[calc(100vw-3rem)] sm:w-[420px] h-[calc(100vh-6rem)] sm:h-[560px] rounded-2xl overflow-hidden"
+      className="chat-enter fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 flex flex-col w-full sm:w-[420px] h-full sm:h-[560px] sm:rounded-2xl overflow-hidden"
       style={{
         background: "rgba(255, 255, 255, 0.97)",
         backdropFilter: "blur(24px)",
@@ -307,7 +310,7 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
             disabled={isLoading || isLimitReached}
             rows={1}
             className="flex-1 resize-none font-body text-sm bg-white border-border/60 text-foreground placeholder:text-foreground-muted/50 border rounded-xl px-4 py-3 focus:outline-none focus:border-accent/50 focus:bg-white transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
-            style={{ maxHeight: "80px" }}
+            style={{ maxHeight: "80px", fontSize: "16px" }}
           />
           <button
             onClick={() => sendMessage(input)}
