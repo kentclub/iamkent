@@ -1,10 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { usePostHog } from "posthog-js/react";
 
 export default function Hero() {
+  const posthog = usePostHog();
+
   function openChat() {
-    window.dispatchEvent(new CustomEvent("open-chat"));
+    posthog?.capture("ai_chat_opened", { source: "hero_cta" });
+    window.dispatchEvent(new CustomEvent("open-chat", { detail: { source: "hero_cta" } }));
   }
 
   return (
@@ -98,6 +102,9 @@ export default function Hero() {
           href="https://www.linkedin.com/in/kent-albert-ozcelik/"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => {
+            posthog?.capture("linkedin_clicked", { source: "hero_cta" });
+          }}
           className="group inline-flex items-center gap-2.5 bg-accent hover:bg-accent-hover text-white font-heading font-semibold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:shadow-[0_0_24px_rgba(99,102,241,0.3)]"
         >
           <svg

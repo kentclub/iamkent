@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import ChatWindow from "./ChatWindow";
+import { usePostHog } from "posthog-js/react";
 
 export default function ChatButton() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasPulsed, setHasPulsed] = useState(false);
+  const posthog = usePostHog();
 
   useEffect(() => {
     const timer = setTimeout(() => setHasPulsed(true), 4000);
@@ -13,19 +15,25 @@ export default function ChatButton() {
   }, []);
 
   useEffect(() => {
-    function handleOpenChat() {
+    function handleOpenChat(e: Event) {
+      const source =
+        (e as CustomEvent<{ source?: string }>).detail?.source ?? "unknown";
+      posthog?.capture("ai_chat_opened", { source });
       setIsOpen(true);
     }
     window.addEventListener("open-chat", handleOpenChat);
     return () => window.removeEventListener("open-chat", handleOpenChat);
-  }, []);
+  }, [posthog]);
 
   return (
     <>
       {/* Floating button */}
       {!isOpen && (
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={() => {
+            posthog?.capture("ai_chat_opened", { source: "floating_button" });
+            setIsOpen(true);
+          }}
           className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 font-heading font-semibold text-sm px-5 py-3.5 rounded-2xl transition-all duration-300 group ${
             hasPulsed ? "animate-none" : ""
           }`}
@@ -65,7 +73,14 @@ export default function ChatButton() {
       )}
 
       {/* Chat window */}
-      {isOpen && <ChatWindow onClose={() => setIsOpen(false)} />}
+      {isOpen && (
+        <ChatWindow
+          onClose={() => {
+            posthog?.capture("ai_chat_closed", { source: "floating_button" });
+            setIsOpen(false);
+          }}
+        />
+      )}
     </>
   );
 }

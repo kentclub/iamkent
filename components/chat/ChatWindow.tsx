@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import ChatMessage from "./ChatMessage";
+import { usePostHog } from "posthog-js/react";
 
 interface Message {
   role: "user" | "assistant";
@@ -32,6 +33,9 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
   const [isLimitReached, setIsLimitReached] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const posthog = usePostHog();
+  const hasTrackedFocusRef = useRef(false);
+  const hasTrackedTypingRef = useRef(false);
 
   useEffect(() => {
     // Only auto-focus on non-touch devices to avoid keyboard zoom on mobile
@@ -58,6 +62,12 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
     setExchangeCount(newCount);
 
     setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
+
+    posthog?.capture("ai_message_sent", {
+      message_length: newUserMessage.content.length,
+      exchange_number: newCount,
+      source: "chat_input",
+    });
 
     try {
       const response = await fetch("/api/chat", {
@@ -225,7 +235,12 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
             {SUGGESTED_QUESTIONS.map((q) => (
               <button
                 key={q}
-                onClick={() => sendMessage(q)}
+                onClick={() => {
+                  posthog?.capture("ai_suggested_question_clicked", {
+                    question: q,
+                  });
+                  sendMessage(q);
+                }}
                 className="text-left text-xs font-body text-accent border-accent/15 bg-accent/[0.03] hover:bg-accent/[0.06] hover:border-accent/25 border px-3.5 py-2.5 rounded-xl transition-all duration-200 w-fit max-w-full"
               >
                 {q}
@@ -261,6 +276,11 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
                 href="https://www.linkedin.com/in/kent-albert-ozcelik/"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  posthog?.capture("linkedin_clicked", {
+                    source: "chat_limit_cta",
+                  });
+                }}
                 className="inline-flex items-center justify-center gap-2 text-white font-heading font-semibold text-xs px-4 py-2.5 rounded-xl transition-all duration-200"
                 style={{
                   background: "linear-gradient(135deg, #4F46E5, #6366F1)",
@@ -287,7 +307,19 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
           <textarea
             ref={inputRef}
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onFocus={() => {
+              if (hasTrackedFocusRef.current) return;
+              hasTrackedFocusRef.current = true;
+              posthog?.capture("ai_input_focused");
+            }}
+            onChange={(e) => {
+              const next = e.target.value;
+              setInput(next);
+              if (!hasTrackedTypingRef.current && next.trim().length > 0) {
+                hasTrackedTypingRef.current = true;
+                posthog?.capture("ai_typing_started");
+              }
+            }}
             onKeyDown={handleKeyDown}
             placeholder={
               isLimitReached

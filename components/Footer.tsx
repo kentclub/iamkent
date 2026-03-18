@@ -1,6 +1,11 @@
+"use client";
+
 import ScrollReveal from "@/components/ScrollReveal";
+import { usePostHog } from "posthog-js/react";
 
 export default function Footer() {
+  const posthog = usePostHog();
+
   return (
     <footer className="relative">
       {/* Divider gradient line */}
@@ -22,6 +27,9 @@ export default function Footer() {
               href="https://www.linkedin.com/in/kent-albert-ozcelik/"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                posthog?.capture("linkedin_clicked", { source: "footer_cta" });
+              }}
               className="group inline-flex items-center gap-2.5 bg-accent hover:bg-accent-hover text-white font-heading font-semibold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:shadow-[0_0_24px_rgba(99,102,241,0.3)]"
             >
               <svg

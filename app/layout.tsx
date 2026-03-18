@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Syne, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { Suspense } from "react";
+import { Providers } from "./providers";
+import { PostHogPageview } from "./posthog-pageview";
 import "./globals.css";
 
 const syne = Syne({
@@ -40,7 +43,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${syne.variable} ${sourceSerif.variable}`}>
       <body className="relative overflow-x-hidden">
-        {children}
+        <Providers>
+          <Suspense>
+            <PostHogPageview />
+          </Suspense>
+          {children}
+        </Providers>
         <Analytics />
       </body>
     </html>
