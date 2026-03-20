@@ -26,6 +26,16 @@ export const metadata: Metadata = {
   description:
     "9 years building products from zero to one. B2B SaaS, IoT, and full-stack product thinking. Based in Strasbourg, open to remote roles.",
   metadataBase: new URL("https://iamkent.com"),
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
   openGraph: {
     title: "Kent Albert Ozcelik — Product Manager",
     description:
