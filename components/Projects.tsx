@@ -32,9 +32,9 @@ const projects: Project[] = [
     name: "Fransa'da Ya\u015Famak",
     status: "Live",
     description:
-      "Turkish-language guide and service simplifying the education and settlement process in France for students and their families.",
+      "A full LMS built from scratch \u2014 auth, payments, hosting, and course delivery \u2014 guiding Turkish students and families through education and settlement in France.",
     result: "200+ students helped, saving \u20AC2,000+ each",
-    skills: "Audience-first validation, SEO, content, EdTech, Turkish market",
+    skills: "LMS from scratch, auth, payments, EdTech, Turkish market",
     url: "https://fransadayasamak.com",
   },
   {

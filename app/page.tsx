@@ -22,6 +22,12 @@ export default function Home() {
 
         <div className="mt-24">
           <ScrollReveal>
+            <Projects />
+          </ScrollReveal>
+        </div>
+
+        <div className="mt-24">
+          <ScrollReveal>
             <Experience />
           </ScrollReveal>
         </div>
@@ -31,12 +37,6 @@ export default function Home() {
             <div className="-mx-6 sm:-mx-8 px-6 sm:px-8 py-4 bg-surface-raised rounded-3xl">
               <Skills />
             </div>
-          </ScrollReveal>
-        </div>
-
-        <div className="mt-24">
-          <ScrollReveal>
-            <Projects />
           </ScrollReveal>
         </div>
 
