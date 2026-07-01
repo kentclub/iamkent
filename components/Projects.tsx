@@ -20,12 +20,31 @@ const projects: Project[] = [
     url: "https://inthelligence.com",
   },
   {
-    name: "nuageuse.fr",
-    status: "Sold",
+    name: "L'Anamnèse",
+    status: "Live",
     description:
-      "Affiliate/SEO website in household goods niche. Built from scratch, grew organically, and sold.",
-    result: "Sold for ~\u20AC6,000",
-    skills: "SEO, affiliate marketing, micro-M&A, digital asset valuation",
+      "Practice management SaaS for independent psychologists in France — booking page, calendar, and legally-compliant invoicing. A lightweight, affordable alternative to Doctolib.",
+    result: "Live in free public beta",
+    skills: "Next.js, Supabase, vertical SaaS, French health tech, GDPR",
+    url: "https://www.lanamnese.com",
+  },
+  {
+    name: "Fransa'da Ya\u015Famak",
+    status: "Live",
+    description:
+      "Turkish-language guide and service simplifying the education and settlement process in France for students and their families.",
+    result: "200+ students helped, saving \u20AC2,000+ each",
+    skills: "Audience-first validation, SEO, content, EdTech, Turkish market",
+    url: "https://fransadayasamak.com",
+  },
+  {
+    name: "BeadBox",
+    status: "Live",
+    description:
+      "Direct-to-consumer e-commerce brand selling crystal-beaded handbags and accessories \u2014 crafted for the dancefloor.",
+    result: "Live e-commerce store",
+    skills: "E-commerce, DTC brand building, product curation, niche positioning",
+    url: "https://www.beadbox.co",
   },
   {
     name: "nserden.com",
@@ -37,14 +56,6 @@ const projects: Project[] = [
     url: "https://nserden.com",
   },
   {
-    name: "testmonvelo.fr",
-    status: "Stopped",
-    description:
-      "Consumer guide blog on electric vehicles generating revenue via affiliate links (Amazon + e-commerce).",
-    result: "\u20AC10.6K revenue, \u20AC5.2K profit in 2019",
-    skills: "Affiliate marketing, Ahrefs, Google Ads, ROAS tracking",
-  },
-  {
     name: "Quittus.fr",
     status: "Live",
     description:
@@ -54,20 +65,20 @@ const projects: Project[] = [
     url: "https://quittus.fr",
   },
   {
-    name: "LMS Moving to France",
-    status: "Validated & Stopped",
+    name: "nuageuse.fr",
+    status: "Sold",
     description:
-      "Full LMS platform helping Turkish high schoolers prepare for French universities. Videos, profiles, payments.",
-    result: "40 webinar attendees \u2014 WTP failed, parents self-solved",
-    skills: "Supabase, Stripe, edge functions, webinar-led validation",
+      "Affiliate/SEO website in household goods niche. Built from scratch, grew organically, and sold.",
+    result: "Sold for ~\u20ac6,000",
+    skills: "SEO, affiliate marketing, micro-M&A, digital asset valuation",
   },
   {
-    name: "Adres: Yurt D\u0131\u015f\u0131",
-    status: "Active",
+    name: "testmonvelo.fr",
+    status: "Stopped",
     description:
-      "Podcast about expat life in Europe targeting the Turkish expat and student audience. Launched March 2026.",
-    result: "3 episodes published, weekly cadence",
-    skills: "Podcast production, content creation, personal branding",
+      "Consumer guide blog on electric vehicles generating revenue via affiliate links (Amazon + e-commerce).",
+    result: "\u20ac10.6K revenue, \u20ac5.2K profit in 2019",
+    skills: "Affiliate marketing, Ahrefs, Google Ads, ROAS tracking",
   },
 ];
 

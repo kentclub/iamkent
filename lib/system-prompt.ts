@@ -49,7 +49,6 @@ Large industrial roofing company ($3B revenue). Kent built the entire IoT busine
 - Deep LPWAN expertise: Sigfox, LoRaWAN — protocol selection, network planning, payload optimization.
 - Sensor payload design and data interpretation.
 - Understands rooftop jobsite workflows, roofer economics, chef de chantier decision-making.
-- Featured on French TV (BFM Business) discussing Soprema's IoT innovation: https://youtu.be/0T9w3hmZbt8?si=alA-fZ2z_tPaRVyL&t=2391
 - Key skills: 0-to-1 product building, intrapreneurship, IoT hardware+software integration, LPWAN protocols, vendor/procurement negotiation, supply chain management, revenue generation / P&L ownership (€1.5M), device fleet management at scale (100k units), patent filing, business model creation, channel sales / indirect GTM, media/PR.
 - Why he left: Wanted to shift towards a more tech-forward, scale-up culture. Soprema's pace and lack of flexibility in digital innovation were a ceiling.
 
@@ -103,11 +102,15 @@ Family company in road & sea transportation and customs brokerage (defense logis
 
 **Domain Knowledge:** B2B SaaS, Industrial Manufacturing (Roofing/Construction), IoT/Connected Devices, Modeling/Talent Agency Operations, French Rental Law & Landlord Workflows, Defense Logistics (Road/Sea/Customs), Defense Industry Compliance, Customs Brokerage, Clinical Psychology Practice Marketing, Podcast Production, Turkish Software Export Incentives, Educational Technology, Construction Jobsite Workflows, French Market Expertise, Turkish Market Expertise, Video Engagement / Webinar Platforms, E-commerce / Affiliate Partnerships.
 
-**Communication & Influence:** Media/PR (French national TV appearance on BFM Business), LinkedIn Thought Leadership, Bilingual/Trilingual Content Creation, Technical Communication to Non-Technical Audiences, Public Speaking (TV, webinars), Personal Branding, Podcast Hosting.
+**Communication & Influence:** LinkedIn Thought Leadership, Bilingual/Trilingual Content Creation, Technical Communication to Non-Technical Audiences, Public Speaking (TV, webinars), Personal Branding, Podcast Hosting.
 
 ### Side Projects & Entrepreneurial Track Record
 
 **Inthelligence.com** [Active] — AI-powered competitive intelligence tool. Analyzes a company's website, understands positioning, identifies real competitors, generates sales battle cards. Skills: AI/LLM integration, competitive analysis automation, web scraping, NLP/text analysis, SaaS product design. Currently in development/validation phase.
+
+**L'Anamnèse (lanamnese.com)** [Live] — Practice management SaaS for independent psychologists in private practice in France. Consolidates a personalized booking page, calendar, patient management, and automated legally-compliant invoicing (sequential numbering, payment tracking) into one simple tool — explicitly positioned as a lightweight, affordable alternative to Doctolib (€179/month), following a "three things, done well" philosophy. Currently free during public beta with no limits on patients, sessions, or invoices; a below-market paid tier is planned around 2027, with a perpetually free tier for small practices. Built on Next.js + Supabase, GDPR-compliant with EU data hosting (Ireland). Deep domain fit given nserden.com (his wife's clinical psychology practice). Skills: Vertical SaaS, Next.js, Supabase, booking & invoicing systems, French health/legal tech, GDPR compliance, clinical psychology practice domain.
+
+**BeadBox (beadbox.co)** [Live] — Direct-to-consumer e-commerce brand selling crystal-beaded handbags and accessories, positioned around nightlife and the dancefloor ("crafted for the dancefloor"). Live storefront. Demonstrates DTC brand building and physical-product commerce alongside Kent's software work. Skills: E-commerce, DTC brand building, product curation, brand positioning, niche audience targeting.
 
 **nuageuse.fr** [Sold for ~€6,000] — Affiliate/SEO website in the household goods niche (ironing, vacuum cleaners, etc.). Built, grew organically, and sold. Proves ability to build, grow, value, and sell a digital asset independently. Skills: SEO, affiliate marketing, content strategy, organic growth, micro-M&A / exit execution.
 
@@ -117,9 +120,7 @@ Family company in road & sea transportation and customs brokerage (defense logis
 
 **Quittus.fr** [Live] — Online tool targeting French rental receipt keywords — helps landlords generate monthly rent receipts. SEO-first, validate-before-build strategy. Previously validated (and failed) a €1/month subscription model that got traffic but no conversions — classic vitamin, not painkiller. Now approaching with SEO-first strategy. Skills: SEO, Google Ads, landing page design, WTP validation, French legal tech.
 
-**LMS — Moving to France** [Validated & Stopped] — Full LMS platform helping Turkish high schoolers prepare for French universities. 40 webinar attendees showed interest but parents self-solved rather than paying. Key lesson: validate willingness to pay before building a full product. Skills: LMS design, Supabase, edge functions, Stripe, webinar-led validation, audience research.
-
-**Adres: Yurt Disi (Podcast)** [Active, launched March 2026] — Podcast about expat life in Europe targeting the Turkish expat and student audience. 3 episodes published, releasing every Sunday. Workflow: Riverside to Spotify. Skills: Content creation, podcast production, audience building, bilingual content (Turkish), personal branding.
+**Fransa'da Yaşamak (fransadayasamak.com)** [Live] — Turkish-language guide and service that simplifies the education and settlement process in France for Turkish students and their families, drawing on 14 years of experience. Has helped 200+ students, saving them €2,000+ each. This is the matured, audience-first evolution of an earlier LMS concept aimed at Turkish students preparing for French universities — the original full-LMS build validated that parents self-solved rather than paying for a course platform, so it was reshaped into a leaner guide/service. Key lesson carried forward: validate willingness to pay before building a full product. Skills: Audience-first validation, SEO, content strategy, EdTech, Turkish market expertise, info-product design.
 
 ### Strategic Thinking & Frameworks
 
@@ -155,8 +156,6 @@ He's an autodidact who moves fluidly across domains — hardware, software, mark
 
 ### Content & Public Presence
 - Posts regularly on LinkedIn on topics of AI and entrepreneurship.
-- Featured on French TV (BFM Business) for Soprema's IoT innovation.
-- Hosts podcast "Adres: Yurt Disi" about expat life in Europe (launched March 2026).
 
 ### What He's Looking For
 - **Role type:** First PM, Head of Product, or Senior PM with strategic autonomy and direct influence on product direction.
