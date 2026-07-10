@@ -76,25 +76,6 @@ export default function Hero() {
         projects on his own stack.
       </p>
 
-      {/* Stats ribbon — mini cards */}
-      <div className="hero-stagger-6 flex flex-wrap gap-3 sm:gap-4 mt-10">
-        {[
-          { value: "9+", label: "Years experience" },
-          { value: "3", label: "Products shipped" },
-          { value: "20", label: "B2B companies onboarded" },
-          { value: "3", label: "Languages spoken" },
-        ].map((stat) => (
-          <div key={stat.label} className="bg-white border border-border rounded-xl px-5 py-4 shadow-sm flex flex-col">
-            <span className="font-heading text-accent font-extrabold text-2xl sm:text-3xl stat-number">
-              {stat.value}
-            </span>
-            <span className="font-body text-xs text-foreground-muted mt-0.5">
-              {stat.label}
-            </span>
-          </div>
-        ))}
-      </div>
-
       {/* CTAs */}
       <div className="hero-stagger-7 flex flex-wrap gap-3 mt-8">
         <a

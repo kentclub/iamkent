@@ -268,9 +268,3 @@ body::before {
   border-radius: 20px;
   overflow: hidden;
 }
-
-/* Number counter style */
-.stat-number {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
