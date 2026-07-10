@@ -33,7 +33,7 @@ const jobs: Job[] = [
     icon: "S",
     bullets: [
       "Built the entire IoT business unit from scratch, solo, inside a $3B industrial roofing company — leak detection, smart watering, water management",
-      "100,000 devices deployed, €1.5M revenue generated, 5 hardware suppliers managed simultaneously, 1 patent filed",
+      "5 hardware suppliers managed simultaneously, 1 patent filed",
       "End-to-end ownership: dashboard development, supplier sourcing & negotiation, service contracts, business model, field tests, go-to-market",
       "Deep LPWAN expertise: Sigfox, LoRaWAN — protocol selection, network planning, sensor payload design",
     ],

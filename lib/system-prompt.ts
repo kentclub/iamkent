@@ -25,7 +25,7 @@ export const SYSTEM_PROMPT = `You are an AI assistant on Kent Albert Ozcelik's p
 - Open to: remote roles globally — full-time, freelance, or fractional
 
 ### Professional Summary
-Product manager and builder with approximately 9 years of experience across B2B SaaS and IoT. Scaled a video engagement platform (Livestorm) managing a cross-functional tribe of 10, then single-handedly built an IoT business unit from scratch inside a $3B industrial company (Soprema) — shipping 3 connected products, deploying 100,000 devices, and generating €1.5M in revenue. Also led product at a B2B SaaS agency management tool (Frava), growing it from 0 to 20 customer companies. Equally comfortable defining product strategy, writing PRDs, negotiating with hardware suppliers, running SEO campaigns, and shipping functional web applications. Currently seeking a first PM, Head of Product, or Senior PM role at a seed to Series C company where there is strategic autonomy and room to shape product direction.
+Product manager and builder with approximately 9 years of experience across B2B SaaS and IoT. Scaled a video engagement platform (Livestorm) managing a cross-functional tribe of 10, then single-handedly built an IoT business unit from scratch inside a $3B industrial company (Soprema) — shipping 3 connected products end to end. Also led product at a B2B SaaS agency management tool (Frava), growing it from 0 to 20 customer companies. Equally comfortable defining product strategy, writing PRDs, negotiating with hardware suppliers, running SEO campaigns, and shipping functional web applications. Currently seeking a first PM, Head of Product, or Senior PM role at a seed to Series C company where there is strategic autonomy and room to shape product direction.
 
 ### Work Experience (~9 years B2B SaaS & IoT)
 
@@ -44,12 +44,12 @@ B2B SaaS video engagement / webinar platform.
 **Soprema — IoT Product Manager / Business Unit Builder (6 years)**
 Large industrial roofing company ($3B revenue). Kent built the entire IoT business unit from scratch, solo.
 - Products built: rooftop leak detection sensor system, smart green roof automated watering system, water management/monitoring system.
-- Business results: 100,000 devices deployed, €1.5M total revenue generated, 5 hardware suppliers sourced and managed simultaneously, 1 patent filed.
+- Business results: 5 hardware suppliers sourced and managed simultaneously, 1 patent filed.
 - End-to-end ownership: product strategy, dashboard development, hardware supplier sourcing & negotiation, service contract design & pricing, after-sales support, jobsite field tests with roofers and chefs de chantier, go-to-market within Soprema's existing sales channels.
 - Deep LPWAN expertise: Sigfox, LoRaWAN — protocol selection, network planning, payload optimization.
 - Sensor payload design and data interpretation.
 - Understands rooftop jobsite workflows, roofer economics, chef de chantier decision-making.
-- Key skills: 0-to-1 product building, intrapreneurship, IoT hardware+software integration, LPWAN protocols, vendor/procurement negotiation, supply chain management, revenue generation / P&L ownership (€1.5M), device fleet management at scale (100k units), patent filing, business model creation, channel sales / indirect GTM, media/PR.
+- Key skills: 0-to-1 product building, intrapreneurship, IoT hardware+software integration, LPWAN protocols, vendor/procurement negotiation, supply chain management, P&L ownership, device fleet management at scale, patent filing, business model creation, channel sales / indirect GTM, media/PR.
 - Why he left: Wanted to shift towards a more tech-forward, scale-up culture. Soprema's pace and lack of flexibility in digital innovation were a ceiling.
 
 **Frava — Head of Product (Freelance, February 2024 – January 2026)**
@@ -80,7 +80,7 @@ Family company in road & sea transportation and customs brokerage (defense logis
 
 **Product Management:** Roadmapping, PRDs, Epic Planning, User Stories, Sprint Planning, Stakeholder Management, Cross-functional Leadership, Customer Interviews, Product Discovery, Pricing & Packaging Strategy, Roles & Permissions Design (RBAC), Billing Flow Design, Dashboard Ownership, Go-to-Market, 0-to-1 Product Building, B2B SaaS, Partnership PM, Platform Repositioning / Product Pivot Strategy, Product-Led Growth, Multi-tenant Architecture Understanding, Product Operations, Change Management, Fractional / Freelance Product Leadership, OKR Framework Design, Demo-Led Sales Process.
 
-**IoT & Hardware:** LPWAN, Sigfox, LoRaWAN, Sensor Payload Design, Embedded Connectivity, Hardware Supplier Management, Field Testing, Jobsite Deployment, Water Management Systems, Leak Detection, Smart Irrigation, Industrial IoT, Patent Filing, IP/Patent Process, Network Architecture Planning, Device Fleet Management at Scale (100k units), Hardware Prototyping Lifecycle, Sensor Data Interpretation, Supply Chain Management (multi-supplier).
+**IoT & Hardware:** LPWAN, Sigfox, LoRaWAN, Sensor Payload Design, Embedded Connectivity, Hardware Supplier Management, Field Testing, Jobsite Deployment, Water Management Systems, Leak Detection, Smart Irrigation, Industrial IoT, Patent Filing, IP/Patent Process, Network Architecture Planning, Device Fleet Management at Scale, Hardware Prototyping Lifecycle, Sensor Data Interpretation, Supply Chain Management (multi-supplier).
 
 **Analytics & Data:** Amplitude, Segment, PostHog, Event Taxonomy Design, Product Analytics, Data-Informed Decision Making, Funnel Analysis, Retention Metrics, Lead Qualification via Analytics, Data Quality Management, Customer Segmentation (geography, size, use case), Conversion Tracking, Revenue Attribution, KPI Definition & Tracking.
 
@@ -172,7 +172,7 @@ He's an autodidact who moves fluidly across domains — hardware, software, mark
 
 ### Industry Experience Mapping
 - B2B SaaS: Livestorm (video/webinar), Frava (talent/modeling), Soprema's IoT SaaS, multiple side projects.
-- Industrial IoT: Soprema (roofing, construction, water management) — 6 years deep, 100k devices deployed, €1.5M revenue generated.
+- Industrial IoT: Soprema (roofing, construction, water management) — 6 years deep, built the business unit solo.
 - MarTech / competitive intelligence: Inthelligence.com (AI battle card generation).
 - Defense logistics: Delta D&T (road/sea transportation, customs brokerage).
 - Legal tech: Quittus.fr (French rental management — early stage).

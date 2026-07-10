@@ -70,8 +70,7 @@ export default function Hero() {
       <p className="hero-stagger-5 font-body text-base sm:text-lg text-foreground/80 leading-relaxed max-w-[680px] mt-10">
         ~9 years across B2B SaaS and IoT. Managed a cross-functional tribe of
         10 at Livestorm, then single-handedly built an IoT business unit inside
-        a $3B industrial company — shipping 3 connected products, deploying
-        100,000 devices, and generating &euro;1.5M in revenue. Grew a B2B SaaS
+        a $3B industrial company — shipping 3 connected products end to end. Grew a B2B SaaS
         tool from 0 to 20 companies as Head of Product. Trilingual builder who
         thinks in systems, moves across hardware and software, and ships side
         projects on his own stack.
@@ -81,8 +80,8 @@ export default function Hero() {
       <div className="hero-stagger-6 flex flex-wrap gap-3 sm:gap-4 mt-10">
         {[
           { value: "9+", label: "Years experience" },
-          { value: "100K", label: "Devices deployed" },
-          { value: "€1.5M", label: "Revenue generated" },
+          { value: "3", label: "Products shipped" },
+          { value: "20", label: "B2B companies onboarded" },
           { value: "3", label: "Languages spoken" },
         ].map((stat) => (
           <div key={stat.label} className="bg-white border border-border rounded-xl px-5 py-4 shadow-sm flex flex-col">
