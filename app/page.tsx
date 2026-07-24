@@ -1,56 +1,59 @@
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Experience from "@/components/Experience";
-import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
-import Education from "@/components/Education";
+import Receipts from "@/components/Receipts";
+import AlsoShipped from "@/components/AlsoShipped";
+import Story from "@/components/Story";
+import FullLoop from "@/components/FullLoop";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ChatButton from "@/components/chat/ChatButton";
-import ScrollReveal from "@/components/ScrollReveal";
+import SectionView from "@/components/SectionView";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-background">
-      {/* Ambient background orbs */}
-      <div className="orb w-[500px] h-[500px] bg-accent/8 top-[-10%] left-[-10%] animate-glow-pulse" />
-      <div className="orb w-[400px] h-[400px] bg-accent-warm/6 top-[30%] right-[-15%] animate-glow-pulse" style={{ animationDelay: "2s" }} />
-      <div className="orb w-[350px] h-[350px] bg-accent-emerald/6 bottom-[10%] left-[-5%] animate-glow-pulse" style={{ animationDelay: "4s" }} />
+    <main id="top" className="relative min-h-screen">
+      <Nav />
 
-      <div className="relative z-10 max-w-content mx-auto px-6 sm:px-8 pt-20 pb-12">
-        <div>
+      {/* Wide masthead: topbar + hero breathe horizontally */}
+      <div className="relative z-10 max-w-[1040px] mx-auto px-5 sm:px-6">
+        {/* Static topbar */}
+        <header className="flex items-center justify-between pt-7 text-[13px]">
+          <span className="mono text-foreground-muted">iamkent.com</span>
+          <a
+            href="#contact"
+            className="mono text-foreground border-b border-border hover:border-foreground transition-colors"
+          >
+            Get in touch
+          </a>
+        </header>
+
+        <SectionView id="hero">
           <Hero />
-        </div>
+        </SectionView>
+      </div>
 
-        <div className="mt-24">
-          <ScrollReveal>
-            <Projects />
-          </ScrollReveal>
-        </div>
+      {/* Narrow body: focused reading column */}
+      <div className="relative z-10 max-w-content mx-auto px-5 sm:px-6">
+        <SectionView id="proof" className="mt-16 sm:mt-24">
+          <Receipts />
+          <div className="mt-2">
+            <AlsoShipped />
+          </div>
+        </SectionView>
 
-        <div className="mt-24">
-          <ScrollReveal>
-            <Experience />
-          </ScrollReveal>
-        </div>
+        <SectionView id="story" className="mt-16 sm:mt-20">
+          <Story />
+        </SectionView>
 
-        <div className="mt-24">
-          <ScrollReveal>
-            <div className="-mx-6 sm:-mx-8 px-6 sm:px-8 py-4 bg-surface-raised rounded-3xl">
-              <Skills />
-            </div>
-          </ScrollReveal>
-        </div>
+        <SectionView id="how" className="mt-16 sm:mt-20">
+          <FullLoop />
+        </SectionView>
 
-        <div className="mt-24">
-          <ScrollReveal>
-            <Education />
-          </ScrollReveal>
-        </div>
+        <SectionView id="contact" className="mt-16 sm:mt-20">
+          <Contact />
+        </SectionView>
 
-        <div className="mt-24">
-          <ScrollReveal>
-            <Footer />
-          </ScrollReveal>
-        </div>
+        <Footer />
       </div>
 
       <ChatButton />

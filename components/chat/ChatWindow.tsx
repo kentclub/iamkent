@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
 import ChatMessage from "./ChatMessage";
 import { usePostHog } from "posthog-js/react";
 
-interface Message {
+export interface Message {
   role: "user" | "assistant";
   content: string;
 }
@@ -23,14 +23,28 @@ const WELCOME_MESSAGE =
 
 interface ChatWindowProps {
   onClose: () => void;
+  messages: Message[];
+  setMessages: Dispatch<SetStateAction<Message[]>>;
+  isLoading: boolean;
+  setIsLoading: Dispatch<SetStateAction<boolean>>;
+  exchangeCount: number;
+  setExchangeCount: Dispatch<SetStateAction<number>>;
+  isLimitReached: boolean;
+  setIsLimitReached: Dispatch<SetStateAction<boolean>>;
 }
 
-export default function ChatWindow({ onClose }: ChatWindowProps) {
-  const [messages, setMessages] = useState<Message[]>([]);
+export default function ChatWindow({
+  onClose,
+  messages,
+  setMessages,
+  isLoading,
+  setIsLoading,
+  exchangeCount,
+  setExchangeCount,
+  isLimitReached,
+  setIsLimitReached,
+}: ChatWindowProps) {
   const [input, setInput] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [exchangeCount, setExchangeCount] = useState(0);
-  const [isLimitReached, setIsLimitReached] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const posthog = usePostHog();
@@ -183,7 +197,7 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
           <div
             className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
             style={{
-              background: "linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)",
+              background: "#16211C",
             }}
           >
             <span className="font-heading font-bold text-[11px] text-white">
@@ -283,7 +297,7 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
                 }}
                 className="inline-flex items-center justify-center gap-2 text-white font-heading font-semibold text-xs px-4 py-2.5 rounded-xl transition-all duration-200"
                 style={{
-                  background: "linear-gradient(135deg, #4F46E5, #6366F1)",
+                  background: "#16211C",
                 }}
               >
                 Connect on LinkedIn
@@ -336,7 +350,7 @@ export default function ChatWindow({ onClose }: ChatWindowProps) {
             disabled={!input.trim() || isLoading || isLimitReached}
             className="flex-shrink-0 w-10 h-10 flex items-center justify-center text-white rounded-xl transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
             style={{
-              background: "linear-gradient(135deg, #4F46E5, #6366F1)",
+              background: "#16211C",
             }}
             aria-label="Send message"
           >

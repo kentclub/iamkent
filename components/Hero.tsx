@@ -2,134 +2,128 @@
 
 import Image from "next/image";
 import { usePostHog } from "posthog-js/react";
+import { LINKEDIN_URL } from "@/lib/site";
+
+const stats = [
+  { value: "8", label: "apps shipped solo" },
+  { value: "€47k", label: "earned outside jobs" },
+  { value: "1", label: "patent registered" },
+  { value: "10 yrs", label: "hardware to SaaS" },
+];
 
 export default function Hero() {
   const posthog = usePostHog();
 
-  function openChat() {
-    posthog?.capture("ai_chat_opened", { source: "hero_cta" });
-    window.dispatchEvent(new CustomEvent("open-chat", { detail: { source: "hero_cta" } }));
-  }
-
   return (
-    <section className="relative">
-      {/* Top bar — status indicator */}
-      <div className="hero-stagger-1 flex items-center gap-2 mb-8">
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75" />
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-emerald" />
+    <section className="pt-14 sm:pt-20">
+      {/* Status */}
+      <div className="hero-stagger-1 flex items-center gap-2.5 mb-8">
+        <span className="relative flex h-2 w-2">
+          <span className="animate-[livePulse_2s_infinite] absolute inline-flex h-full w-full rounded-full bg-accent" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
         </span>
-        <span className="font-heading text-xs tracking-widest uppercase text-foreground-muted">
-          Open to remote roles
+        <span className="mono text-[11px] tracking-[0.12em] uppercase text-foreground-muted">
+          Open to a first product hire role
         </span>
       </div>
 
-      <div className="flex flex-col md:flex-row md:items-end gap-8 md:gap-12">
-        {/* Avatar */}
-        <div className="hero-stagger-2 relative flex-shrink-0">
-          <div className="relative w-[120px] h-[120px] md:w-[140px] md:h-[140px] rounded-full overflow-hidden ring-2 ring-white ring-offset-2 shadow-lg transition-transform duration-300 hover:scale-[1.03]">
+      {/* Two columns: headline/CTA + identity card */}
+      <div className="grid md:grid-cols-[1fr_auto] gap-8 md:gap-16 items-start">
+        {/* Left — headline, subline, actions */}
+        <div className="order-2 md:order-1">
+          <h1 className="hero-stagger-2 font-heading font-extrabold text-[clamp(34px,5.2vw,56px)] leading-[1.04] tracking-[-0.02em] text-foreground max-w-[15ch]">
+            A Builder who Product Manages
+          </h1>
+
+          <p className="hero-stagger-3 font-body text-lg sm:text-[19px] text-foreground-muted leading-relaxed max-w-[54ch] mt-6">
+            I&apos;m Kent. 10 years shipping products:{" "}
+            <strong className="text-foreground font-semibold">IoT sensors on rooftops</strong>,{" "}
+            <strong className="text-foreground font-semibold">B2B SaaS at scale</strong>, and{" "}
+            <strong className="text-foreground font-semibold">8 apps</strong> I designed, coded,
+            launched and grew myself.
+          </p>
+
+          <div id="hero-cta" className="hero-stagger-4 mt-8">
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => posthog?.capture("cta_linkedin_click", { source: "hero" })}
+                className="btn btn-primary"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-[18px] h-[18px]" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+                Connect on LinkedIn
+              </a>
+              <button
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(
+                    new CustomEvent("open-chat", { detail: { source: "hero_cta" } })
+                  )
+                }
+                className="btn btn-ghost bg-transparent cursor-pointer"
+              >
+                <svg viewBox="0 0 20 20" fill="currentColor" className="w-[18px] h-[18px]" aria-hidden="true">
+                  <path fillRule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clipRule="evenodd" />
+                </svg>
+                Ask AI about Kent
+                <span className="mono text-[9px] font-bold bg-accent-soft text-accent px-1.5 py-0.5 rounded">
+                  AI
+                </span>
+              </button>
+            </div>
+
+            <p className="mono text-[11px] text-foreground-muted mt-4 flex items-center gap-1.5">
+              <span className="text-accent" aria-hidden="true">★</span>
+              Powered by AI trained on Kent&apos;s career data
+            </p>
+          </div>
+        </div>
+
+        {/* Right — identity: photo + basic info */}
+        <aside className="hero-stagger-2 order-1 md:order-2 flex flex-row md:flex-col items-center md:items-start gap-4 md:gap-5 md:w-[240px]">
+          <div className="relative w-[104px] h-[104px] md:w-[210px] md:h-[210px] rounded-full overflow-hidden border border-border shadow-[0_8px_28px_rgba(22,33,28,0.08)] flex-shrink-0">
             <Image
               src="/kent-headshot.jpg"
               alt="Kent Albert Ozcelik"
-              width={140}
-              height={140}
-              className="object-cover w-full h-full"
+              fill
+              sizes="210px"
+              className="object-cover"
               priority
             />
           </div>
-        </div>
 
-        <div className="hero-stagger-3 flex-1 space-y-5">
-          <div>
-            <h1 className="font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl text-foreground leading-[1.05] tracking-tight">
-              Kent Albert
-              <br />
-              <span className="gradient-text">Ozcelik</span>
-            </h1>
-            <p className="font-heading text-foreground-muted text-sm sm:text-base mt-3 tracking-wide">
-              Product Manager &middot; B2B SaaS &amp; IoT &middot; Builder
+          <div className="md:mt-1">
+            <p className="font-heading font-bold text-lg leading-tight text-foreground">
+              Kent Albert Ozcelik
             </p>
+            <p className="font-body text-sm text-foreground-muted mt-1 leading-snug">
+              Product Manager
+            </p>
+            <div className="mono text-[11px] text-foreground-muted mt-3 space-y-0.5 leading-relaxed">
+              <p>Strasbourg, France</p>
+              <p>French · Turkish · English</p>
+            </div>
           </div>
+        </aside>
+      </div>
 
-          {/* Location + languages */}
-          <div className="hero-stagger-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-foreground-muted font-body">
-            <span className="flex items-center gap-1.5">
-              <svg className="w-3.5 h-3.5 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              Strasbourg, France
+      {/* Stat strip */}
+      <div className="hero-stagger-5 stat-strip mt-12">
+        {stats.map((s) => (
+          <div key={s.label}>
+            <b className="mono block text-2xl font-medium tracking-[-0.01em] text-foreground">
+              {s.value}
+            </b>
+            <span className="mono text-[11px] text-foreground-muted mt-1 block leading-tight">
+              {s.label}
             </span>
-            <span className="hidden sm:inline text-border">|</span>
-            <span>English &middot; French &middot; Turkish</span>
           </div>
-        </div>
+        ))}
       </div>
-
-      {/* Elevator pitch */}
-      <p className="hero-stagger-5 font-body text-base sm:text-lg text-foreground/80 leading-relaxed max-w-[680px] mt-10">
-        ~9 years across B2B SaaS and IoT. Managed a cross-functional tribe of
-        10 at Livestorm, then single-handedly built an IoT business unit inside
-        a $3B industrial company — shipping 3 connected products end to end. Grew a B2B SaaS
-        tool from 0 to 20 companies as Head of Product. Trilingual builder who
-        thinks in systems, moves across hardware and software, and ships side
-        projects on his own stack.
-      </p>
-
-      {/* CTAs */}
-      <div className="hero-stagger-7 flex flex-wrap gap-3 mt-8">
-        <a
-          href="https://www.linkedin.com/in/kent-albert-ozcelik/"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => {
-            posthog?.capture("linkedin_clicked", { source: "hero_cta" });
-          }}
-          className="group inline-flex items-center gap-2.5 bg-accent hover:bg-accent-hover text-white font-heading font-semibold text-sm px-6 py-3 rounded-xl transition-all duration-200 hover:shadow-[0_0_24px_rgba(99,102,241,0.3)]"
-        >
-          <svg
-            className="w-4 h-4"
-            fill="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-          </svg>
-          Connect on LinkedIn
-          <svg className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
-        </a>
-        <button
-          onClick={openChat}
-          className="group inline-flex items-center gap-2.5 bg-white border border-border text-foreground hover:border-accent/40 hover:text-accent font-heading font-semibold text-sm px-6 py-3 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
-        >
-          <svg
-            className="w-4 h-4"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              fillRule="evenodd"
-              d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
-              clipRule="evenodd"
-            />
-          </svg>
-          Ask AI about Kent
-          <span className="inline-flex items-center justify-center text-[10px] font-heading font-bold bg-accent/20 text-accent-hover px-1.5 py-0.5 rounded-md">
-            AI
-          </span>
-        </button>
-      </div>
-
-      {/* AI annotation */}
-      <p className="hero-stagger-8 text-xs text-foreground-muted mt-3 flex items-center gap-1.5">
-        <svg className="w-3 h-3 text-accent" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2l2.4 7.6H22l-6.2 4.5 2.4 7.6L12 17.2 5.8 21.7l2.4-7.6L2 9.6h7.6L12 2z"/>
-        </svg>
-        Powered by AI trained on Kent&apos;s career data
-      </p>
     </section>
   );
 }

@@ -92,14 +92,14 @@ export default function ChatMessage({
         style={
           isUser
             ? {
-                background: "linear-gradient(135deg, #4F46E5, #6366F1)",
-                color: "white",
+                background: "#16211C",
+                color: "#FCFCFA",
                 borderBottomRightRadius: "4px",
               }
             : {
-                background: "#F3F4F6",
-                border: "1px solid rgba(0,0,0,0.04)",
-                color: "#1c1917",
+                background: "#F4F6F3",
+                border: "1px solid #E4E7E2",
+                color: "#16211C",
                 borderBottomLeftRadius: "4px",
               }
         }
