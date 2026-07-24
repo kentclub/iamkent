@@ -1,13 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import ChatWindow from "./ChatWindow";
+import ChatWindow, { Message } from "./ChatWindow";
 import { usePostHog } from "posthog-js/react";
 
 export default function ChatButton() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasPulsed, setHasPulsed] = useState(false);
   const posthog = usePostHog();
+
+  // Conversation state lives here (mounted for the whole session) so closing and
+  // reopening the chat preserves the thread.
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [exchangeCount, setExchangeCount] = useState(0);
+  const [isLimitReached, setIsLimitReached] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setHasPulsed(true), 4000);
@@ -34,20 +41,14 @@ export default function ChatButton() {
             posthog?.capture("ai_chat_opened", { source: "floating_button" });
             setIsOpen(true);
           }}
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 font-heading font-semibold text-sm px-5 py-3.5 rounded-2xl transition-all duration-300 group ${
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 font-heading font-semibold text-sm px-5 py-3.5 rounded-xl transition-all duration-300 group ${
             hasPulsed ? "animate-none" : ""
           }`}
           style={{
-            background: "linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)",
-            boxShadow: "0 4px 24px rgba(79, 70, 229, 0.25), 0 2px 8px rgba(0,0,0,0.08)",
-            color: "white",
-            ...(hasPulsed
-              ? {
-                  animation: "breathe 3s ease-in-out infinite",
-                }
-              : {
-                  animation: "pulseRing 2.5s ease-out 1.5s 1",
-                }),
+            background: "#16211C",
+            boxShadow: "0 4px 22px rgba(22,33,28,0.22), 0 2px 8px rgba(0,0,0,0.08)",
+            color: "#FCFCFA",
+            animation: hasPulsed ? "breathe 3s ease-in-out infinite" : undefined,
           }}
           aria-label="Open chat"
         >
@@ -79,6 +80,14 @@ export default function ChatButton() {
             posthog?.capture("ai_chat_closed", { source: "floating_button" });
             setIsOpen(false);
           }}
+          messages={messages}
+          setMessages={setMessages}
+          isLoading={isLoading}
+          setIsLoading={setIsLoading}
+          exchangeCount={exchangeCount}
+          setExchangeCount={setExchangeCount}
+          isLimitReached={isLimitReached}
+          setIsLimitReached={setIsLimitReached}
         />
       )}
     </>

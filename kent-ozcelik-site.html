@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kent Ozcelik. Product manager who builds.</title>
+<meta name="description" content="Product manager with 10 years shipping products: IoT hardware, B2B SaaS, and 8 apps built, launched and grown solo. Looking for a first product hire role.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FCFCFA;
+    --ink:#16211C;
+    --muted:#5E6B64;
+    --line:#E4E7E2;
+    --live:#0E8A4C;
+    --live-bg:#E8F4EC;
+    --card:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{padding:28px 0 0}
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .topbar .mono{color:var(--muted)}
+  .topbar a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  .topbar a:hover,.topbar a:focus-visible{border-color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 40px}
+  .hero h1{
+    font-weight:800;
+    font-size:clamp(34px,6vw,52px);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    max-width:16ch;
+  }
+  .hero .sub{margin-top:20px;font-size:19px;color:var(--muted);max-width:52ch}
+  .hero .sub strong{color:var(--ink);font-weight:600}
+  .hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 20px;border-radius:8px;
+    font-weight:600;font-size:15px;text-decoration:none;
+    transition:transform .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover{background:#243229}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+
+  /* status strip */
+  .strip{
+    margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:flex;flex-wrap:wrap;
+  }
+  .strip div{
+    flex:1;min-width:150px;padding:16px 8px;
+    border-right:1px solid var(--line);
+    text-align:center;
+  }
+  .strip div:last-child{border-right:none}
+  .strip b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.01em}
+  .strip span{font-size:12px;color:var(--muted)}
+  .strip .mono{font-size:12px}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0}
+  .eyebrow{
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:24px;
+  }
+  h2{font-size:26px;font-weight:800;letter-spacing:-0.01em;margin-bottom:8px}
+
+  /* ---------- proof cards ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:24px;
+    margin-bottom:16px;
+    transition:border-color .15s ease;
+  }
+  .card:hover{border-color:#B9C2BB}
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .card-head h3{font-size:19px;font-weight:700}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;
+    padding:3px 10px;border-radius:100px;
+  }
+  .badge-live{background:var(--live-bg);color:var(--live)}
+  .badge-live .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--live);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1}
+    50%{opacity:.35}
+  }
+  .badge-org{background:#EFF1EE;color:var(--muted)}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card p b{color:var(--ink);font-weight:600}
+  .card .outcome{
+    margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);
+  }
+  .card a.visit{
+    display:inline-block;margin-top:14px;font-size:14px;font-weight:600;
+    color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--live);
+  }
+  .card a.visit:hover{color:var(--live)}
+
+  /* more shipped */
+  details{margin-top:8px}
+  details summary{
+    cursor:pointer;list-style:none;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);
+    padding:14px 0;user-select:none;
+  }
+  details summary::before{content:"+ ";color:var(--live)}
+  details[open] summary::before{content:"− "}
+  details summary:hover{color:var(--ink)}
+  .ship-log{border-top:1px solid var(--line)}
+  .ship-log li{
+    list-style:none;display:flex;gap:14px;align-items:baseline;
+    padding:12px 0;border-bottom:1px solid var(--line);
+    font-size:14.5px;
+  }
+  .ship-log .yr{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);min-width:44px}
+  .ship-log b{font-weight:600}
+  .ship-log span{color:var(--muted)}
+  .ship-log a{color:var(--ink)}
+
+  /* ---------- story ---------- */
+  .story p{margin-bottom:16px;max-width:62ch}
+  .story .big{font-size:18px}
+
+  /* ---------- how i work ---------- */
+  .how li{
+    list-style:none;padding:16px 0;border-bottom:1px solid var(--line);
+    display:flex;gap:16px;align-items:baseline;
+  }
+  .how li:last-child{border-bottom:none}
+  .how .k{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--live);
+    min-width:110px;flex-shrink:0;
+  }
+  .how p{font-size:15.5px;color:var(--muted)}
+  .how p b{color:var(--ink);font-weight:600}
+
+  /* ---------- cta ---------- */
+  .cta{
+    background:var(--ink);color:var(--paper);
+    border-radius:16px;padding:40px 32px;margin:24px 0 0;
+  }
+  .cta h2{color:var(--paper)}
+  .cta p{color:#B9C4BD;margin:10px 0 24px;max-width:52ch}
+  .cta .btn-primary{background:var(--paper);color:var(--ink)}
+  .cta .btn-primary:hover{background:#E8EAE6}
+  .cta .mono{font-size:13px;color:#8A968F;margin-top:20px;display:block}
+
+  footer{padding:40px 0 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer .mono{font-size:12px;color:var(--muted)}
+  footer a{color:var(--muted)}
+
+  a:focus-visible,summary:focus-visible,.btn:focus-visible{
+    outline:2px solid var(--live);outline-offset:3px;border-radius:4px;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:560px){
+    .strip div{min-width:50%;border-right:none;border-bottom:1px solid var(--line)}
+    .strip div:nth-last-child(-n+2){border-bottom:none}
+    .how li{flex-direction:column;gap:4px}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="topbar">
+    <span class="mono">kentozcelik.com</span>
+    <nav>
+      <a href="mailto:hello@kentozcelik.com">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="wrap hero">
+    <h1>Product manager who builds.</h1>
+    <p class="sub">I'm Kent. 10 years shipping products: <strong>IoT sensors on rooftops</strong>, <strong>B2B SaaS at scale</strong>, and <strong>8 apps</strong> I designed, coded, launched and grew myself.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#proof">See the proof</a>
+      <a class="btn btn-ghost" href="mailto:hello@kentozcelik.com">Get in touch</a>
+    </div>
+
+    <div class="strip">
+      <div><b>8</b><span>apps shipped solo</span></div>
+      <div><b>47k€</b><span>earned outside jobs</span></div>
+      <div><b>1</b><span>patent registered</span></div>
+      <div><b>10 yrs</b><span>hardware to SaaS</span></div>
+    </div>
+  </div>
+
+  <!-- PROOF -->
+  <section id="proof" class="wrap">
+    <p class="eyebrow">Proof of work</p>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Inthelligence</h3>
+        <span class="badge badge-live"><span class="dot"></span>LIVE</span>
+      </div>
+      <p>An agentic competition analysis tool. It finds your competitors, breaks down their positioning, scrapes real user feedback and turns it into <b>battle cards for sales calls</b>. I found the problem, built it solo, and shipped it. Real teams use it every month.</p>
+      <p class="outcome">→ live product, ~10 active users/month, built end to end by me</p>
+      <a class="visit" href="https://inthelligence.com" target="_blank" rel="noopener">Try it now ↗</a>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Nserden.com</h3>
+        <span class="badge badge-live"><span class="dot"></span>LIVE</span>
+      </div>
+      <p>My wife's therapy practice. I rebuilt the site in Next.js, then ran the whole growth side: <b>keyword targeting, Google and Meta ads, funnel and conversion work</b>. She does the sessions. I do everything before the first call.</p>
+      <p class="outcome">→ 0 to 2,000€/month in the first 3 months</p>
+      <a class="visit" href="https://nserden.com" target="_blank" rel="noopener">See it live ↗</a>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Roles &amp; permissions remake</h3>
+        <span class="badge badge-org">LIVESTORM · SENIOR PM</span>
+      </div>
+      <p>Led the full rework of the permission system at a B2B SaaS scale-up: <b>600+ permissions rethought</b> for enterprise use cases, with a retro compatible migration for every existing account. Discovery, spec, edge cases, delivery. Team of 8.</p>
+      <p class="outcome">→ shipped to the entire user base, zero broken accounts</p>
+    </div>
+
+    <details>
+      <summary>More shipped since 2014</summary>
+      <ul class="ship-log">
+        <li><span class="yr">2026</span><div><b>L'Anamnese</b> <span>· admin tool for French therapists: sessions, bookings, invoices, payments.</span></div></li>
+        <li><span class="yr">2026</span><div><b>Parlons</b> <span>· voice AI agent with long term memory. My wife practices French with it daily.</span></div></li>
+        <li><span class="yr">2026</span><div><b>Alfred</b> <span>· self hosted AI work agent with email, calendar and CRM tools. My learning sandbox.</span></div></li>
+        <li><span class="yr">2025</span><div><b>Doc-ozi</b> <span>· AI calorie tracker tested with a 20 person focus group and weekly user interviews.</span></div></li>
+        <li><span class="yr">2025</span><div><b>Quittus.fr</b> <span>· rent receipt generator for French landlords, built on a keyword gap.</span></div></li>
+        <li><span class="yr">2025</span><div><b>Living in France</b> <span>· full LMS with 34 videos, auth, Stripe and streaming, built from scratch.</span></div></li>
+        <li><span class="yr">2025</span><div><b>Beadbox.co</b> <span>· ecommerce brand I run with my wife. Custom store, Stripe, AI generated content.</span></div></li>
+        <li><span class="yr">2021</span><div><b>Pistashe</b> <span>· imported baklava from Istanbul to France. 20k€ turnover in 6 months.</span></div></li>
+        <li><span class="yr">2020</span><div><b>Testmonvelo.fr</b> <span>· affiliate site, 200% ROAS on paid traffic, 10k€ in a year.</span></div></li>
+        <li><span class="yr">2017</span><div><b>Nuageuse.fr</b> <span>· review blog grown with SEO, sold in 2019.</span></div></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- STORY -->
+  <section class="wrap story">
+    <p class="eyebrow">The unusual part</p>
+    <p class="big">I have done three jobs most product managers never do.</p>
+    <p>Six years building IoT products <b>alone</b> inside a 2 billion € industrial group, working directly with the owner. I handled everything from sensor physics and LPWAN networks to the business plan. 500k€ budget, one patent, 200 sensors deployed on real rooftops.</p>
+    <p>Two years as <b>Senior PM at Livestorm</b>, a French B2B SaaS scale-up, inside a structured product org with proper discovery, analytics and delivery.</p>
+    <p>Then life happened. Our family company's CEO passed away, and I stepped in to run it: a <b>defense logistics firm serving NATO</b>, 20 employees, 3 locations. In two years I stabilized operations, grew revenue 20%, got us ISO 27001 certified, hired my replacement, and stepped back to oversight.</p>
+    <p>I know what payroll pressure feels like. It changes how I build product.</p>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section class="wrap">
+    <p class="eyebrow">How I work</p>
+    <ul class="how">
+      <li><span class="k">USERS FIRST</span><p>I talk to users before writing anything. For Doc-ozi I ran a <b>20 person test group</b> with interviews every week for two weeks straight.</p></li>
+      <li><span class="k">HANDS ON</span><p>I prototype myself. Every app above went from idea to production <b>with my own hands</b>, using whatever gets it shipped fastest.</p></li>
+      <li><span class="k">MONEY AWARE</span><p>I care about the business side. SEO, ads, funnels, pricing. <b>I have sold what I built</b>, more than once.</p></li>
+      <li><span class="k">FULL RANGE</span><p>Comfortable from <b>sensor firmware constraints</b> to <b>enterprise permission systems</b> to a Stripe checkout that converts.</p></li>
+    </ul>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap">
+    <div class="cta">
+      <h2>Hiring your first product person?</h2>
+      <p>Send me your hardest current product problem. Within one week I will come back with something built. Not a document.</p>
+      <a class="btn btn-primary" href="mailto:hello@kentozcelik.com?subject=Here%20is%20our%20hardest%20product%20problem">Send me a problem</a>
+      <span class="mono">hello@kentozcelik.com · replies within 24h</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span class="mono">Kent Ozcelik · Istanbul / Remote</span>
+  <span class="mono">Built by hand, obviously. <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+
+</body>
+</html>
